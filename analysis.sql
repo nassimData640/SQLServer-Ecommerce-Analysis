@@ -387,3 +387,90 @@ GO
 END OF LEVEL 4 — GROUP BY
 ============================================================
 */
+
+
+-- ============================================================
+-- LEVEL 5 — HAVING AND COMBINED CLAUSES (Questions 26–30)
+-- ============================================================
+
+-- 26. Show shipping countries with more than 5,000 orders.
+-- BUSINESS PURPOSE: Identify countries with significant order volume.
+-- CONCEPT: GROUP BY, HAVING, COUNT().
+-- NOTE: HAVING filters groups after aggregation.
+
+SELECT
+    ShippingCountry,
+    COUNT(*) AS TotalOrders
+FROM dbo.Orders
+GROUP BY ShippingCountry
+HAVING COUNT(*) > 5000
+ORDER BY TotalOrders DESC;
+GO
+
+
+-- 27. Show order statuses with at least 5,000 orders.
+-- BUSINESS PURPOSE: Monitor the distribution of order statuses.
+-- CONCEPT: GROUP BY, HAVING, COUNT().
+-- NOTE: >= includes groups with exactly 5,000 orders.
+
+SELECT
+    OrderStatus,
+    COUNT(*) AS TotalOrders
+FROM dbo.Orders
+GROUP BY OrderStatus
+HAVING COUNT(*) >= 5000
+ORDER BY TotalOrders DESC;
+GO
+
+
+-- 28. Show sales channels with fewer than 13,000 orders.
+-- BUSINESS PURPOSE: Identify sales channels with lower order volumes.
+-- CONCEPT: GROUP BY, HAVING, COUNT().
+-- NOTE: < excludes groups with exactly 13,000 orders.
+
+SELECT
+    SalesChannel,
+    COUNT(*) AS TotalOrders
+FROM dbo.Orders
+GROUP BY SalesChannel
+HAVING COUNT(*) < 13000
+ORDER BY TotalOrders ASC;
+GO
+
+
+-- 29. Show product categories whose average product price
+-- is greater than 100.
+-- BUSINESS PURPOSE: Identify categories with higher average prices.
+-- CONCEPT: GROUP BY, HAVING, AVG().
+-- NOTE: AVG() ignores NULL prices.
+
+SELECT
+    CategoryID,
+    AVG(UnitPrice) AS AveragePrice
+FROM dbo.Products
+GROUP BY CategoryID
+HAVING AVG(UnitPrice) > 100
+ORDER BY AveragePrice DESC;
+GO
+
+
+-- 30. Return the three shipping countries with the highest
+-- number of orders.
+-- BUSINESS PURPOSE: Identify the company's three largest markets
+-- by order volume.
+-- CONCEPT: TOP, GROUP BY, COUNT(), ORDER BY.
+-- NOTE: DESC sorts highest to lowest; TOP (3) returns three rows.
+
+SELECT TOP (3)
+    ShippingCountry,
+    COUNT(*) AS TotalOrders
+FROM dbo.Orders
+GROUP BY ShippingCountry
+ORDER BY TotalOrders DESC, ShippingCountry ASC;
+GO
+
+/*
+============================================================
+END OF LEVEL 5 — HAVING AND COMBINED CLAUSE
+============================================================
+*/
