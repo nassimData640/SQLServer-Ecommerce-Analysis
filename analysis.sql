@@ -290,3 +290,100 @@ GO
 END OF LEVEL 3 — ORDER BY AND DISTINCT
 ============================================================
 */
+
+
+-- ============================================================
+-- LEVEL 4 — GROUP BY (Questions 20–25)
+-- ============================================================
+
+-- 20. Count the number of orders per shipping country.
+-- BUSINESS PURPOSE: Identify countries generating the most orders.
+-- CONCEPT: GROUP BY, COUNT(*).
+-- NOTE: Each country produces one result row.
+
+SELECT
+    ShippingCountry,
+    COUNT(*) AS TotalOrders
+FROM dbo.Orders
+GROUP BY ShippingCountry
+ORDER BY TotalOrders DESC;
+GO
+
+
+-- 21. Count orders per status.
+-- BUSINESS PURPOSE: Monitor order fulfillment and cancellation levels.
+-- CONCEPT: GROUP BY, COUNT(*).
+-- NOTE: Each distinct order status produces one result row.
+
+SELECT
+    OrderStatus,
+    COUNT(*) AS TotalOrders
+FROM dbo.Orders
+GROUP BY OrderStatus
+ORDER BY TotalOrders DESC;
+GO
+
+
+-- 22. Count orders per sales channel.
+-- BUSINESS PURPOSE: Compare order volume across sales channels.
+-- CONCEPT: GROUP BY, COUNT(*).
+-- NOTE: Each sales channel produces one result row.
+
+SELECT
+    SalesChannel,
+    COUNT(*) AS TotalOrders
+FROM dbo.Orders
+GROUP BY SalesChannel
+ORDER BY TotalOrders DESC;
+GO
+
+
+-- 23. Count orders per year.
+-- BUSINESS PURPOSE: Analyze annual order volume and business growth.
+-- CONCEPT: YEAR(), GROUP BY, COUNT(*).
+-- NOTE: YEAR() extracts the year from OrderDate.
+
+SELECT
+    YEAR(OrderDate) AS OrderYear,
+    COUNT(*) AS TotalOrders
+FROM dbo.Orders
+GROUP BY YEAR(OrderDate)
+ORDER BY OrderYear ASC;
+GO
+
+
+-- 24. Calculate the average product unit price per category.
+-- BUSINESS PURPOSE: Compare average product prices across categories.
+-- CONCEPT: GROUP BY, AVG().
+-- NOTE: AVG() calculates the arithmetic mean of non-NULL prices.
+
+SELECT
+    CategoryID,
+    AVG(UnitPrice) AS AverageUnitPrice
+FROM dbo.Products
+GROUP BY CategoryID
+ORDER BY AverageUnitPrice DESC;
+GO
+
+
+-- 25. For each shipping country, calculate the number of orders
+-- and the earliest and latest order dates.
+-- BUSINESS PURPOSE: Understand order volume and ordering history by country.
+-- CONCEPT: GROUP BY, COUNT(), MIN(), MAX().
+-- NOTE: MIN() and MAX() return the earliest and latest dates.
+
+SELECT
+    ShippingCountry,
+    COUNT(*) AS TotalOrders,
+    MIN(OrderDate) AS EarliestOrderDate,
+    MAX(OrderDate) AS LatestOrderDate
+FROM dbo.Orders
+GROUP BY ShippingCountry
+ORDER BY TotalOrders DESC;
+GO
+
+/*
+============================================================
+END OF LEVEL 4 — GROUP BY
+============================================================
+*/
