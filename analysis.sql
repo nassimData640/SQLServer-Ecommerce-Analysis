@@ -474,3 +474,188 @@ GO
 END OF LEVEL 5 — HAVING AND COMBINED CLAUSE
 ============================================================
 */
+
+
+-- ============================================================
+-- SQL INTERVIEW FUNDAMENTALS
+-- Questions 1–10
+-- Project: E-Commerce Sales Analysis
+-- Database: SalesPractice
+-- ============================================================
+
+
+-- 1. What is the difference between WHERE and HAVING?
+--
+-- BUSINESS PURPOSE: Understand how to filter raw data
+-- and aggregated business results.
+-- CONCEPT: WHERE, HAVING, GROUP BY.
+-- NOTE: WHERE filters individual rows before grouping.
+-- HAVING filters groups after aggregation.
+--
+-- FINAL ANSWER:
+-- WHERE filters individual rows before GROUP BY.
+-- HAVING filters aggregated groups after GROUP BY.
+
+
+-- 2. Why does a query using COUNT(*) with a condition
+-- on the count usually need HAVING rather than WHERE?
+--
+-- BUSINESS PURPOSE: Filter countries or categories based
+-- on their total order or product volume.
+-- CONCEPT: Aggregate functions, GROUP BY, HAVING.
+-- NOTE: WHERE cannot filter an aggregate result at its
+-- logical processing stage.
+--
+-- FINAL ANSWER:
+-- COUNT(*) is an aggregate function.
+-- HAVING filters the result of aggregation, whereas
+-- WHERE filters rows before aggregation.
+
+
+-- 3. What is the difference between DISTINCT and GROUP BY?
+--
+-- BUSINESS PURPOSE: Identify unique business values
+-- and calculate statistics for each group.
+-- CONCEPT: DISTINCT, GROUP BY, aggregate functions.
+-- NOTE: Both can produce unique values, but GROUP BY
+-- is commonly used with aggregate functions.
+--
+-- FINAL ANSWER:
+-- DISTINCT removes duplicate rows from the result.
+-- GROUP BY groups rows based on one or more columns
+-- and allows aggregate calculations for each group.
+
+
+-- 4. If you use TOP (10) without ORDER BY,
+-- can you guarantee which 10 rows SQL Server returns?
+--
+-- BUSINESS PURPOSE: Ensure reliable and predictable
+-- results when retrieving a limited number of records.
+-- CONCEPT: TOP, ORDER BY.
+-- NOTE: TOP without ORDER BY does not guarantee
+-- which rows will be returned.
+--
+-- FINAL ANSWER:
+-- No. Without ORDER BY, SQL Server does not guarantee
+-- which 10 rows will be returned.
+-- Use ORDER BY to define the required sorting.
+
+
+-- 5. What is the difference between coding order
+-- and logical execution order?
+--
+-- BUSINESS PURPOSE: Understand how SQL queries are
+-- processed and troubleshoot query logic.
+-- CONCEPT: SQL query structure, logical processing order.
+-- NOTE: SQL clauses are written in a different order
+-- from their logical processing order.
+--
+-- FINAL ANSWER:
+-- Coding order is the order in which SQL clauses
+-- are written in a query.
+-- Logical execution order is the conceptual order
+-- in which SQL Server processes those clauses.
+
+
+-- 6. Put these clauses in logical execution order:
+-- SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, TOP.
+--
+-- BUSINESS PURPOSE: Understand the sequence of
+-- filtering, grouping, aggregation and sorting.
+-- CONCEPT: SQL logical query processing.
+-- NOTE: This is the simplified logical order
+-- for the clauses listed in this question.
+--
+-- FINAL ANSWER:
+-- 1. FROM
+-- 2. WHERE
+-- 3. GROUP BY
+-- 4. HAVING
+-- 5. SELECT
+-- 6. ORDER BY
+-- 7. TOP
+
+
+-- 7. Why should a date filter for all of 2024 usually use
+-- >= '2024-01-01' AND < '2025-01-01'?
+--
+-- BUSINESS PURPOSE: Retrieve all records belonging
+-- to a specific calendar year.
+-- CONCEPT: Date filtering, comparison operators.
+-- NOTE: The exclusive upper boundary includes all times
+-- on December 31, even when OrderDate contains a time.
+--
+-- FINAL ANSWER:
+-- >= '2024-01-01' includes January 1, 2024.
+-- < '2025-01-01' excludes January 1, 2025.
+-- This ensures the complete year is included,
+-- including records with time values.
+
+
+-- 8. What is the difference between COUNT(*)
+-- and COUNT(column_name) when NULL values exist?
+--
+-- BUSINESS PURPOSE: Count all records and identify
+-- records with missing information.
+-- CONCEPT: COUNT(), NULL handling.
+-- NOTE: COUNT(column_name) ignores NULL values
+-- in that specific column.
+--
+-- FINAL ANSWER:
+-- COUNT(*) counts all rows, including rows containing NULL.
+-- COUNT(column_name) counts only rows where that
+-- particular column is NOT NULL.
+
+
+-- 9. Can you select a normal column that is neither
+-- grouped nor aggregated in a grouped query? Explain.
+--
+-- BUSINESS PURPOSE: Produce accurate grouped reports
+-- without ambiguous column values.
+-- CONCEPT: GROUP BY, aggregate functions.
+-- NOTE: Every selected expression must be compatible
+-- with the grouping rules.
+--
+-- FINAL ANSWER:
+-- No, not in a standard grouped query.
+-- Every selected column must either appear in GROUP BY
+-- or be used inside an aggregate function.
+-- Otherwise, SQL Server cannot determine which value
+-- to return for each group.
+
+
+-- 10. A manager asks for the top five countries
+-- by order volume. Which clauses would you use,
+-- and in what order would SQL logically process them?
+--
+-- BUSINESS PURPOSE: Identify the five largest markets
+-- based on total order volume.
+-- CONCEPT: TOP, GROUP BY, COUNT(), ORDER BY.
+-- NOTE: ORDER BY DESC sorts the largest order counts first.
+-- TOP (5) limits the final result to five rows.
+--
+-- FINAL ANSWER:
+-- Required clauses:
+-- FROM, GROUP BY, SELECT, ORDER BY, TOP.
+--
+-- Simplified logical processing order:
+-- 1. FROM
+-- 2. GROUP BY
+-- 3. SELECT
+-- 4. ORDER BY
+-- 5. TOP
+--
+-- PRACTICAL SQL EXAMPLE:
+
+SELECT TOP (5)
+    ShippingCountry,
+    COUNT(*) AS TotalOrders
+FROM dbo.Orders
+GROUP BY ShippingCountry
+ORDER BY TotalOrders DESC, ShippingCountry ASC;
+GO
+
+
+-- ============================================================
+-- END OF SQL INTERVIEW FUNDAMENTALS
+-- ============================================================
