@@ -202,3 +202,91 @@ GO
 END OF LEVEL 2 — DATA FILTERING
 ============================================================
 */
+
+
+/*
+============================================================
+LEVEL 3 — ORDER BY AND DISTINCT (Questions 15–19)
+============================================================
+
+OBJECTIVE:
+Retrieve unique values and organize query results
+using sorting techniques.
+
+CONCEPTS:
+- DISTINCT
+- ORDER BY
+- ASC (Ascending)
+- DESC (Descending)
+- TOP combined with ORDER BY
+- Multi-column sorting
+
+============================================================
+*/
+
+
+-- Q15. List all distinct shipping countries in dbo.Orders.
+-- BUSINESS PURPOSE: Identify all countries receiving customer orders.
+-- CONCEPT: DISTINCT removes duplicate values.
+-- NOTE: ORDER BY ASC displays countries alphabetically.
+
+SELECT DISTINCT ShippingCountry
+FROM dbo.Orders
+ORDER BY ShippingCountry ASC;
+GO
+
+
+-- Q16. List all distinct sales channels.
+-- BUSINESS PURPOSE: Identify the different channels generating orders.
+-- CONCEPT: DISTINCT retrieves unique values.
+-- NOTE: ORDER BY ASC makes the result easier to read.
+
+SELECT DISTINCT SalesChannel
+FROM dbo.Orders
+ORDER BY SalesChannel ASC;
+GO
+
+
+-- Q17. Display the 20 most expensive products, highest price first.
+-- BUSINESS PURPOSE: Identify the highest-priced products in the catalog.
+-- CONCEPT: TOP limits results and ORDER BY DESC sorts prices.
+-- NOTE: ProductID provides a secondary sort when prices are identical.
+
+SELECT TOP (20) *
+FROM dbo.Products
+ORDER BY UnitPrice DESC, ProductID DESC;
+GO
+
+
+-- Q18. Display the 10 oldest orders, earliest date first.
+-- BUSINESS PURPOSE: Identify the earliest orders recorded in the system.
+-- CONCEPT: TOP combined with ORDER BY ASC.
+-- NOTE: OrderID provides a secondary sort when dates are identical.
+
+SELECT TOP (10) *
+FROM dbo.Orders
+ORDER BY OrderDate ASC, OrderID ASC;
+GO
+
+
+-- Q19. Display orders sorted by shipping country alphabetically
+-- and then by order date, newest first.
+-- BUSINESS PURPOSE: Organize orders by destination and identify
+-- the most recent orders within each country.
+-- CONCEPT: Multi-column sorting with different sort directions.
+-- NOTE: OrderID DESC provides a deterministic secondary sort.
+
+SELECT *
+FROM dbo.Orders
+ORDER BY
+    ShippingCountry ASC,
+    OrderDate DESC,
+    OrderID DESC;
+GO
+
+
+/*
+============================================================
+END OF LEVEL 3 — ORDER BY AND DISTINCT
+============================================================
+*/
