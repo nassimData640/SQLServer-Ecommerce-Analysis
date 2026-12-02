@@ -12,7 +12,7 @@ This project is part of my Data Engineering learning journey, with a focus on bu
 
 - Microsoft SQL Server
 - SQL Server Management Studio (SSMS)
-- SQL
+- T-SQL
 - Git & GitHub
 
 ## 🗄️ Database Structure
@@ -104,7 +104,7 @@ SQLServer-Ecommerce-Analysis/
 │
 ├── analysis.sql
 │
-├── dataset.sql
+├── salesPractice.sql
 │
 └── .gitignore
 ```
